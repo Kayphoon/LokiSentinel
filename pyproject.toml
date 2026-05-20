@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loki-sentinel"
+version = "0.1.0"
+description = "Gateway-first Feishu assistant scaffold for Loki investigations."
+requires-python = ">=3.11"
+dependencies = [
+    "litellm",
+    "requests",
+    "python-dotenv",
+    "lark-oapi",
+    "pyyaml",
+    "filelock",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "responses",
+]
+
+[project.scripts]
+loki-sentinel = "loki_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests that require external integrations",
+]
